@@ -38,4 +38,4 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_skipped: stroke-prediction-ml,stroke-ml-view
           plugin_languages_threshold: 0%
-          repositories_affiliations: owner, contributor
+          repositories_affiliations: owner, collaborator, organization_member
