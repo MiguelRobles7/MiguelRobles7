@@ -30,6 +30,19 @@ jobs:
           plugin_languages_analysis_timeout_repositories: 7.5
           plugin_languages_categories: markup, programming
           plugin_languages_colors: github
+          plugin_languages_indepth: yes
+          plugin_languages_indepth_custom: >-
+            Ity-PH/core, Ity-PH/amenities, Ity-PH/tricycle, Ity-PH/packages, Ity-PH/ity-manifest,
+            Ity-PH/meter, Ity-PH/ity-condo-utilities, Ity-PH/elections, Ity-PH/pest-mock,
+            Ity-PH/ity-violations, Ity-PH/ity-build, Ity-PH/ity-kit, Ity-PH/tenant-care-rs,
+            Ity-PH/opengatepass, Ity-PH/android-sms-server, Ity-PH/tricycle-ts, Ity-PH/Serendra-Unit-Care,
+            Ity-PH/Two-Serendra-Superapp, Ity-PH/serendra-finance-aggregator, Ity-PH/sticker-registration,
+            Ity-PH/tenant-care, Ity-PH/dev-portal, Ity-PH/internal-tools, Ity-PH/itybot,
+            Ity-PH/finance-tools, Ity-PH/php-example,
+            SMDInterns/beta-test-watcher, SMDInterns/ns-loyalty-card-dashboard,
+            SMDInterns/activity-visualization-globe, SMDInterns/bayani-answers-doctors,
+            SMDInterns/grand-challenge-page,
+            iJSD-Org/Debugmancer, iJSD-Org/Labyrinth, iJSD-Org/PlowSense
           plugin_languages_limit: 12
           plugin_languages_other: yes
           plugin_languages_recent_categories: markup, programming
@@ -38,4 +51,4 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_skipped: stroke-prediction-ml,stroke-ml-view
           plugin_languages_threshold: 0%
-          repositories_affiliations: owner, collaborator, organization_member
+          repositories_affiliations: owner
