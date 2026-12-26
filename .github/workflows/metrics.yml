@@ -10,6 +10,18 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Build the metrics image with our own languages analyzer, which reads the full
+      # history of every repository (see .github/metrics/indepth.mjs). The action below
+      # reuses a local image with this name instead of building its own.
+      - uses: actions/checkout@v4
+      - name: Build metrics image with full history analyzer
+        run: |
+          git clone --depth 1 https://github.com/dkhokhlov/metrics.git "$RUNNER_TEMP/metrics"
+          cp .github/metrics/indepth.mjs "$RUNNER_TEMP/metrics/indepth.mjs"
+          cd "$RUNNER_TEMP/metrics"
+          printf '\nCOPY indepth.mjs /metrics/source/plugins/languages/analyzer/indepth.mjs\n' >> Dockerfile
+          docker build -t "metrics:forked-$(jq -r .version package.json)" .
+
       - uses: dkhokhlov/metrics@master
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -27,22 +39,8 @@ jobs:
           plugin_calendar_limit: 1
           plugin_languages: yes
           plugin_languages_analysis_timeout: 60
-          plugin_languages_analysis_timeout_repositories: 7.5
           plugin_languages_categories: markup, programming
-          plugin_languages_colors: tsx:#3178c6
           plugin_languages_indepth: yes
-          plugin_languages_indepth_custom: >-
-            Ity-PH/core, Ity-PH/amenities, Ity-PH/tricycle, Ity-PH/packages, Ity-PH/ity-manifest,
-            Ity-PH/meter, Ity-PH/ity-condo-utilities, Ity-PH/elections, Ity-PH/pest-mock,
-            Ity-PH/ity-violations, Ity-PH/ity-build, Ity-PH/ity-kit, Ity-PH/tenant-care-rs,
-            Ity-PH/opengatepass, Ity-PH/android-sms-server, Ity-PH/tricycle-ts, Ity-PH/Serendra-Unit-Care,
-            Ity-PH/Two-Serendra-Superapp, Ity-PH/serendra-finance-aggregator, Ity-PH/sticker-registration,
-            Ity-PH/tenant-care, Ity-PH/dev-portal, Ity-PH/internal-tools, Ity-PH/itybot,
-            Ity-PH/finance-tools, Ity-PH/php-example,
-            SMDInterns/beta-test-watcher, SMDInterns/ns-loyalty-card-dashboard,
-            SMDInterns/activity-visualization-globe, SMDInterns/bayani-answers-doctors,
-            SMDInterns/grand-challenge-page,
-            iJSD-Org/Debugmancer, iJSD-Org/Labyrinth, iJSD-Org/PlowSense
           plugin_languages_limit: 12
           plugin_languages_other: yes
           plugin_languages_recent_categories: markup, programming
